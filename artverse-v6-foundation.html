@@ -1,0 +1,250 @@
+<a href="/feeds" id="nav-feeds">FEEDS</a>
+<button id="btn-metrics" onclick="showMetrics()">Metrics</button>
+<a href="/admin" target="_blank" id="nav-admin">Curators</a><a href="/feeds" id="nav-feeds">FEEDS</a>
+<button id="btn-metrics" onclick="showMetrics()">Metrics</button>
+<a href="/admin" target="_blank" id="nav-admin">Curators</a><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtVerse — Where Art Finds Its People</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+══════════════════════════════════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#" onclick="showHome()">
+    ArtVerse
+    <span>Where Art Finds Its People</span>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showHome()" id="nav-home">Discover</a>
+    <a href="#" onclick="scrollToDiscover()" id="nav-feed">All Artists</a>
+    <a href="/feeds" id="nav-feeds">FEEDS</a>
+<a href="#" onclick="showMetrics()" id="nav-metrics" style="text-decoration:none;color:inherit;font-weight:500;">METRICS</a>
+<a href="/admin" target="_blank" id="nav-admin">Curators</a>
+    <span style="color:var(--text-muted);font-size:.78rem">
+      <span class="nav-pulse-dot"></span>
+      <span id="nav-live-count">—</span> people here now
+    </span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     LIVE TICKER (bottom)
+══════════════════════════════════ -->
+<div id="live-ticker">
+  <div class="ticker-track" id="ticker-track">
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME VIEW
+══════════════════════════════════ -->
+<div id="home-view">
+
+  <!-- STAGE -->
+  <section id="stage">
+    <div id="stage-bg"></div>
+    <div id="stage-gradient"></div>
+    <div class="stage-content">
+      <div class="stage-now-playing">
+        <span class="nav-pulse-dot"></span>
+        <span>On Stage Tonight</span>
+      </div>
+      <h1 class="stage-artist-name" id="stage-name">—</h1>
+      <div class="stage-work-title" id="stage-work">—</div>
+      <blockquote class="stage-statement serif" id="stage-statement">—</blockquote>
+      <div class="stage-actions">
+        <button class="btn-enter" id="stage-enter-btn" onclick="enterFromStage()">
+          Enter Their World
+        </button>
+        <button class="btn-follow-stage" onclick="followFromStage()">
+          Follow This Artist
+        </button>
+      </div>
+      <div class="stage-live-signal">
+        <span class="nav-pulse-dot" style="background:var(--pulse)"></span>
+        <span id="stage-live-signal">—</span>
+      </div>
+    </div>
+    <div class="stage-dots" id="stage-dots"></div>
+  </section>
+
+  <!-- DISCOVERY SECTION -->
+  <section id="discover"><div id="artist-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:24px;">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Find Your Artists</h2>
+        <div class="section-subtitle">Curated by humans. Sorted by resonance — not by algorithm.</div>
+      </div>
+    </div>
+
+    <!-- Emotion Filters -->
+    <div id="emotion-filters">
+      <span class="filter-label">What moves you?</span>
+      <button class="emotion-pill active" data-theme="all" onclick="filterArtists('all',this)">All Artists</button>
+      <button class="emotion-pill" data-theme="Portrait" onclick="filterArtists('Portrait',this)">Intimacy &amp; Identity</button>
+      <button class="emotion-pill" data-theme="Landscape" onclick="filterArtists('Landscape',this)">Wonder &amp; Solitude</button>
+      <button class="emotion-pill" data-theme="Abstract" onclick="filterArtists('Abstract',this)">Transcendence</button>
+      <button class="emotion-pill" data-theme="Street" onclick="filterArtists('Street',this)">Raw Energy</button>
+    <!-- ArtVerse v5 Feed Source — Living Artists Only -->
+  <div id="av5-feed-row" style="display:flex;align-items:center;gap:12px;padding:10px 24px 16px;flex-wrap:wrap;">
+    <span style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;opacity:0.5;white-space:nowrap;">Discover Via</span>
+    <select id="feed-source-select" style="background:rgba(255,255,255,0.07);color:inherit;border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:0.35rem 1.4rem;font-size:0.84rem;cursor:pointer;font-family:inherit;outline:none;">
+      <option value="curated">&#11088;&nbsp; ArtVerse Curated</option>
+      <option value="artstation">&#127912;&nbsp; ArtStation — Professional Artists</option>
+      <option value="reddit">&#128225;&nbsp; Reddit Art Community</option>
+      <option value="rss">&#128240;&nbsp; Art Press &amp; Blogs</option>
+      <option value="flickr">&#128247;&nbsp; Flickr Creative Artists</option>
+      <option value="artsy">&#127775;&nbsp; Artsy Contemporary (API key req.)</option>
+      <option value="deviantart">&#127758;&nbsp; DeviantArt (API key req.)</option>
+    </select>
+  </div>
+</div><!-- /home-view -->
+<div id="artist-presence" style="display:none" class="presence-gradient"><div id="presence-bg" class="presence-bg">
+    <div class="presence-header">
+      <div class="presence-tags" id="presence-tags"></div>
+      <h1 class="presence-artist-name" id="presence-name"></h1>
+      <div class="presence-work-title" id="presence-work"></div>
+      <div style="color:var(--text-secondary);font-size:.85rem;margin-top:.3rem" id="presence-location"></div>
+    </div>
+  </div>
+
+  <div class="presence-body">
+
+    <!-- STUDIO DISPATCH -->
+    <div class="dispatch-banner" id="dispatch-banner">
+      <div class="dispatch-label">📡 Studio Dispatch</div>
+      <div class="dispatch-text" id="dispatch-text"></div>
+      <div class="dispatch-time" id="dispatch-time"></div>
+    </div>
+
+    <!-- THE ARTIST'S VOICE -->
+    <div class="story-section">
+      <div class="story-label">The Artist's Voice</div>
+      <blockquote class="story-text serif" id="presence-statement" style="border-left:3px solid var(--gold);padding-left:1.2rem;font-style:italic;"></blockquote>
+    </div>
+
+    <!-- THE STORY -->
+    <div class="story-section">
+      <div class="story-label">The Story</div>
+      <p class="story-text" id="presence-story"></p>
+    </div>
+
+    <!-- COMMUNITY BAR -->
+    <div class="community-bar" id="community-bar">
+      <div class="comm-stat">
+        <div class="num" id="comm-followers">—</div>
+        <div class="label">Followers</div>
+      </div>
+      <div class="comm-stat">
+        <div class="num" id="comm-watchers">—</div>
+        <div class="label">Gallery Watchers</div>
+      </div>
+      <div class="comm-live" id="comm-live-signal">
+        <span class="nav-pulse-dot"></span> <span id="comm-live-text">—</span>
+      </div>
+    </div>
+
+    <!-- JOURNEY TIMELINE -->
+    <div class="timeline">
+      <div class="story-label">The Journey</div>
+      <div id="timeline-items"></div>
+    </div>
+
+    <!-- DEADHEAD WALL -->
+    <div class="deadhead-wall">
+      <div class="story-label">People Who Found This Artist</div>
+      <div id="testimonial-items"></div>
+    </div>
+
+    <!-- FOLLOW CTA -->
+    <div class="follow-cta">
+      <h3>Follow This Artist's Journey</h3>
+      <p>Get studio dispatches, milestone alerts, and be the first to know when work becomes available. No spam — only signal.</p>
+      <button class="btn-follow-big" onclick="followArtist()">Follow This Artist</button>
+    </div>
+
+    <!-- OPPORTUNITY GATE (Transactional Layer — Secondary) -->
+    <div id="opportunity-gate">
+      <h3>Ready to go deeper?</h3>
+      <p>Once you've felt the work, explore the opportunity behind it.</p>
+      <button class="btn-reveal" onclick="revealOpportunity()">View Collector Information</button>
+    </div>
+
+    <div id="opportunity-panel">
+      <div class="opp-header">For Collectors — Price Velocity &amp; Availability</div>
+      <div class="price-chart">
+        <div class="price-label">Price History</div>
+        <div class="price-bars" id="price-bars"></div>
+        <div class="price-bar-dates" id="price-dates"></div>
+        <div class="price-current">
+          <div>
+            <div class="price-current .amount" style="font-size:1.8rem;font-family:Georgia,serif;color:var(--gold)" id="price-current-val">—</div>
+            <div class="price-velocity-text" id="price-velocity-text">—</div>
+          </div>
+          <div class="trend" id="price-trend"></div>
+        </div>
+        <div class="gallery-status-row">
+          <span class="gallery-icon">🏛</span>
+          <span id="gallery-status-text">—</span>
+        </div>
+        <button class="btn-express-interest" onclick="expressInterest()">
+          Express Interest in This Artist's Work
+        </button>
+      </div>
+    </div>
+
+  </div><!-- .presence-body -->
+</div><!-- #artist-presence -->
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<div id="admin-link" style="display:none" id="footer-bar">
+  <a href="/admin">Curator Admin</a> &nbsp;·&nbsp;
+  <span>ArtVerse — The relationship before the transaction.</span>
+</div>
+
+<script src="app.js?v=2"></script>
+
+  <!-- ArtVerse v5 ─ Metrics Modal -->
+  <div id="av5-metrics-modal" class="av5-modal-overlay" aria-hidden="true">
+    <div class="av5-modal-box">
+      <button id="av5-metrics-close" class="av5-modal-close" aria-label="Close">&#x2715;</button>
+      <h2 class="av5-modal-title">ArtVerse Metrics</h2>
+      <div class="av5-metrics-grid">
+        <div class="av5-metric-card">
+          <div class="av5-metric-label">AV Score</div>
+          <div class="av5-metric-val" id="av5-m-score">—</div>
+          <div class="av5-metric-desc">Composite discovery score (0–100) blending museum adjacency,
+          feed velocity, and curatorial ranking. Higher scores signal stronger cross-institutional momentum.</div>
+        </div>
+        <div class="av5-metric-card">
+          <div class="av5-metric-label">Price Velocity</div>
+          <div class="av5-metric-val" id="av5-m-pvel">—</div>
+          <div class="av5-metric-desc">Rate of change in observed sale and estimate prices for this
+          theme cohort over 30–90 days. Positive velocity signals rising collector demand.</div>
+        </div>
+        <div class="av5-metric-card">
+          <div class="av5-metric-label">Gallery Watchers</div>
+          <div class="av5-metric-val" id="av5-m-watch">—</div>
+          <div class="av5-metric-desc">Galleries and curators actively monitoring artists in this
+          theme across connected discovery feeds — a measure of institutional pre-purchase attention.</div>
+        </div>
+        <div class="av5-metric-card">
+          <div class="av5-metric-label">Live Signal</div>
+          <div class="av5-metric-val" id="av5-m-signal">—</div>
+          <div class="av5-metric-desc">Real-time composite of social mentions, press coverage, and
+          exhibition signals. Refreshes with each theme and source selection.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

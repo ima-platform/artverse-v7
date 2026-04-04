@@ -1,0 +1,706 @@
+{
+  "artists": [
+    {
+      "name": "Nova Reyes",
+      "slug": "nova-reyes",
+      "theme": "Portrait",
+      "location": "Brooklyn, NY",
+      "image_url": "",
+      "work_title": "City Echoes",
+      "short_bio": "Emerging portrait artist blending digital collage and street photography.",
+      "artverse_score": 92,
+      "rank": 1,
+      "emotional_tags": [
+        "Portrait",
+        "Digital",
+        "Urban"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Aria Chen",
+      "slug": "aria-chen",
+      "theme": "Portrait",
+      "location": "Toronto, CA",
+      "image_url": "",
+      "work_title": "Neon Silence",
+      "short_bio": "Portraits of night commuters using long-exposure photography and glitch collage techniques.",
+      "artverse_score": 88,
+      "rank": 2,
+      "emotional_tags": [
+        "Portrait",
+        "Photography",
+        "Night"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Kofi Adjei",
+      "slug": "kofi-adjei",
+      "theme": "Portrait",
+      "location": "Accra, Ghana",
+      "image_url": "",
+      "work_title": "Chroma Faces",
+      "short_bio": "Vibrant portraits exploring West African street style through mixed-media collage.",
+      "artverse_score": 85,
+      "rank": 3,
+      "emotional_tags": [
+        "Portrait",
+        "Mixed Media",
+        "African"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Lena Ortiz",
+      "slug": "lena-ortiz",
+      "theme": "Landscape",
+      "location": "Santa Fe, NM",
+      "image_url": "",
+      "work_title": "Desert Signals",
+      "short_bio": "Digital landscapes that remix satellite imagery with plein-air painting studies.",
+      "artverse_score": 90,
+      "rank": 1,
+      "emotional_tags": [
+        "Landscape",
+        "Digital",
+        "Southwest"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Mika Tanaka",
+      "slug": "mika-tanaka",
+      "theme": "Landscape",
+      "location": "Osaka, Japan",
+      "image_url": "",
+      "work_title": "Electric Horizons",
+      "short_bio": "Generative landscapes built from transit data and city-light recordings.",
+      "artverse_score": 87,
+      "rank": 2,
+      "emotional_tags": [
+        "Landscape",
+        "Generative",
+        "Digital"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Yusuf Al-Rashid",
+      "slug": "yusuf-al-rashid",
+      "theme": "Abstract",
+      "location": "Dubai, UAE",
+      "image_url": "",
+      "work_title": "Dust Light",
+      "short_bio": "Abstract expressionist works exploring duality of light and shadow across desert and city spaces.",
+      "artverse_score": 94,
+      "rank": 1,
+      "emotional_tags": [
+        "Abstract",
+        "Oil",
+        "Expressionist"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Camille Rousseau",
+      "slug": "camille-rousseau",
+      "theme": "Still Life",
+      "location": "Lyon, France",
+      "image_url": "",
+      "work_title": "Le March\u00e9 Bleu",
+      "short_bio": "Contemporary still-life painter drawing on 17th-century Dutch traditions with a vibrant modern palette.",
+      "artverse_score": 83,
+      "rank": 1,
+      "emotional_tags": [
+        "Still Life",
+        "Oil",
+        "Traditional"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Ji-ho Park",
+      "slug": "ji-ho-park",
+      "theme": "Abstract",
+      "location": "Seoul, South Korea",
+      "image_url": "",
+      "work_title": "Resonance 7",
+      "short_bio": "Minimal abstract works exploring vibration and the space between sound and silence.",
+      "artverse_score": 91,
+      "rank": 2,
+      "emotional_tags": [
+        "Abstract",
+        "Minimalist",
+        "Acrylic"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Priya Menon",
+      "slug": "priya-menon",
+      "theme": "Landscape",
+      "location": "Kochi, India",
+      "image_url": "",
+      "work_title": "Monsoon Garden",
+      "short_bio": "Luminous watercolor landscapes of the Kerala backwaters during monsoon season.",
+      "artverse_score": 86,
+      "rank": 3,
+      "emotional_tags": [
+        "Landscape",
+        "Watercolor",
+        "India"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Elias Brandt",
+      "slug": "elias-brandt",
+      "theme": "Portrait",
+      "location": "Berlin, Germany",
+      "image_url": "",
+      "work_title": "Still Here",
+      "short_bio": "Long-exposure documentary portraits of night-shift workers across Berlin.",
+      "artverse_score": 89,
+      "rank": 4,
+      "emotional_tags": [
+        "Portrait",
+        "Photography",
+        "Documentary"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Amara Diallo",
+      "slug": "amara-diallo",
+      "theme": "Portrait",
+      "location": "Dakar, Senegal",
+      "image_url": "",
+      "work_title": "Cloth Crown",
+      "short_bio": "Regal portrait works exploring heritage textile patterns and contemporary identity.",
+      "artverse_score": 84,
+      "rank": 5,
+      "emotional_tags": [
+        "Portrait",
+        "Textile",
+        "African"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Soren Halversen",
+      "slug": "soren-halversen",
+      "theme": "Landscape",
+      "location": "Bergen, Norway",
+      "image_url": "",
+      "work_title": "Fjord Winter",
+      "short_bio": "Sweeping oil landscapes of Norwegian fjords in deep winter, painted en plein air.",
+      "artverse_score": 81,
+      "rank": 4,
+      "emotional_tags": [
+        "Landscape",
+        "Oil",
+        "Nordic"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Valentina Cruz",
+      "slug": "valentina-cruz",
+      "theme": "Photography",
+      "location": "Mexico City, MX",
+      "image_url": "",
+      "work_title": "Mercado de Colores",
+      "short_bio": "Documentary street photography of Mexico City markets \u2014 texture, color, everyday life.",
+      "artverse_score": 88,
+      "rank": 1,
+      "emotional_tags": [
+        "Photography",
+        "Street Art",
+        "Mexico"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Omar Farouk",
+      "slug": "omar-farouk",
+      "theme": "Abstract",
+      "location": "Cairo, Egypt",
+      "image_url": "",
+      "work_title": "Cairo in Blue",
+      "short_bio": "Large-scale abstract paintings drawing on Islamic geometric patterns dissolved into fluid acrylic.",
+      "artverse_score": 86,
+      "rank": 3,
+      "emotional_tags": [
+        "Abstract",
+        "Geometric",
+        "Acrylic"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Chen Wei",
+      "slug": "chen-wei",
+      "theme": "Mixed Media",
+      "location": "Shanghai, China",
+      "image_url": "",
+      "work_title": "Silk Circuit",
+      "short_bio": "Textile-meets-tech installations exploring silk-road heritage and digital manufacturing.",
+      "artverse_score": 93,
+      "rank": 1,
+      "emotional_tags": [
+        "Mixed Media",
+        "Installation",
+        "Textile"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Isabella Ferretti",
+      "slug": "isabella-ferretti",
+      "theme": "Still Life",
+      "location": "Florence, Italy",
+      "image_url": "",
+      "work_title": "Natura Morta Viva",
+      "short_bio": "Trompe-l'oeil still life works combining Italian Renaissance technique with hyper-real subjects.",
+      "artverse_score": 90,
+      "rank": 2,
+      "emotional_tags": [
+        "Still Life",
+        "Oil",
+        "Renaissance"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Kwame Asante",
+      "slug": "kwame-asante",
+      "theme": "Photography",
+      "location": "Accra, Ghana",
+      "image_url": "",
+      "work_title": "Accra Nocturne",
+      "short_bio": "Night photography mapping the informal economy of Accra through light and long exposures.",
+      "artverse_score": 85,
+      "rank": 2,
+      "emotional_tags": [
+        "Photography",
+        "Night",
+        "Documentary"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    },
+    {
+      "name": "Ana Lima",
+      "slug": "ana-lima",
+      "theme": "Landscape",
+      "location": "S\u00e3o Paulo, Brazil",
+      "image_url": "",
+      "work_title": "Floresta Viva",
+      "short_bio": "Digital landscapes merging Amazonian botany datasets with painterly rendering.",
+      "artverse_score": 82,
+      "rank": 5,
+      "emotional_tags": [
+        "Landscape",
+        "Digital",
+        "Amazon"
+      ],
+      "artist_statement": "",
+      "story": "",
+      "studio_dispatch": {
+        "message": "",
+        "time": ""
+      },
+      "journey_milestones": [],
+      "community": {
+        "followers": 0,
+        "watchers": 0,
+        "live_signal": "",
+        "testimonials": []
+      },
+      "price_history": [],
+      "price_velocity": {
+        "current": 0,
+        "projected_next": 0,
+        "trend": "",
+        "label": ""
+      },
+      "gallery_status": "Independent",
+      "source": "Curated Feed",
+      "links": {}
+    }
+  ]
+}

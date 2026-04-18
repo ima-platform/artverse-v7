@@ -1,3 +1,6 @@
+from flask import request, jsonify, send_file
+from datetime import datetime, timezone
+from pathlib import Path
 from flask import Flask, jsonify, request, redirect, render_template_string, abort
 from scrapers.reddit_scraper import fetch_reddit
 from scrapers.rss_scraper import fetch_rss
@@ -307,5 +310,9 @@ def admin_remove(name):
 
 # ── Run ────────────────────────────────────────────────────────────────────────
 
-if __name__ == '__main__':
+@app.route("/feeds")
+def artverse_v7_feeds_page():
+    return send_file(str(Path(__file__).resolve().parent / "artverse-v6-feeds.html"))
+
+if __name__ == "__main__":
     app.run(host='0.0.0.0', port=8082, debug=True)

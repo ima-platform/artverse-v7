@@ -1,0 +1,1163 @@
+<html><head><style>/* ══════════════════════════════════════════════════════════
+   ArtVerse v4 — Emotional Design System
+   Philosophy: Stage before Store. Story before Sale.
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-deep:        #080810;
+  --bg-card:        #0f0f1a;
+  --bg-card-h:      #16162a;
+  --bg-overlay:     rgba(8,8,16,0.82);
+  --gold:           #d4a843;
+  --gold-dim:       #9a7830;
+  --amber:          #c4894a;
+  --warm:           #f0e8d0;
+  --text-primary:   #f0ede8;
+  --text-secondary: #a09888;
+  --text-muted:     #60584e;
+  --border:         rgba(212,168,67,0.15);
+  --glow:           rgba(212,168,67,0.25);
+  --rising:         #4ac47a;
+  --pulse:          #c44a7a;
+  --pulse-dim:      rgba(196,74,122,0.15);
+  --radius:         8px;
+  --trans:          all 0.3s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+.serif { font-family: Georgia, 'Times New Roman', serif; }
+h1,h2,h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+.gold    { color: var(--gold); }
+.amber   { color: var(--amber); }
+.muted   { color: var(--text-muted); }
+.rising  { color: var(--rising); }
+.mono    { font-family: 'Courier New', monospace; }
+
+/* ─── NAV ─────────────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 2rem;
+  background: linear-gradient(to bottom, rgba(8,8,16,0.97), rgba(8,8,16,0));
+  border-bottom: 1px solid transparent;
+  transition: var(--trans);
+}
+#nav.scrolled { background: rgba(8,8,16,0.97); border-bottom-color: var(--border); }
+.nav-logo {
+  font-family: Georgia, serif; font-size: 1.5rem; letter-spacing: .25em;
+  color: var(--gold); text-decoration: none; text-transform: uppercase;
+}
+.nav-logo span { color: var(--text-secondary); font-size: .75rem; letter-spacing: .15em; display: block; }
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none; font-size: .85rem;
+  letter-spacing: .08em; text-transform: uppercase; transition: var(--trans);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-btn {
+  background: transparent; border: 1px solid var(--gold); color: var(--gold);
+  padding: .4rem 1rem; border-radius: 3px; cursor: pointer; font-size: .8rem;
+  letter-spacing: .1em; text-transform: uppercase; transition: var(--trans);
+}
+.nav-btn:hover { background: var(--gold); color: var(--bg-deep); }
+.nav-pulse-dot {
+  width: 8px; height: 8px; background: var(--pulse); border-radius: 50%;
+  animation: pulse-beat 2s infinite; display: inline-block; margin-right: .4rem;
+}
+@keyframes pulse-beat { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+
+/* ─── LIVE TICKER ─────────────────────────────────────────── */
+#live-ticker {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(8,8,16,0.95); border-top: 1px solid var(--border);
+  padding: .5rem 0; overflow: hidden;
+}
+.ticker-track {
+  display: flex; gap: 3rem; animation: ticker-scroll 40s linear infinite;
+  white-space: nowrap;
+}
+.ticker-event {
+  font-size: .78rem; color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.ticker-event .t-icon { font-size: 1rem; }
+.ticker-event strong { color: var(--gold); }
+@keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ─── STAGE (HERO) ────────────────────────────────────────── */
+#stage {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: flex-end; padding-bottom: 5rem;
+  overflow: hidden;
+}
+#stage-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  filter: brightness(.35) saturate(1.2);
+  transition: opacity 1.2s ease, background-image .01s;
+}
+#stage-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,16,1) 0%, rgba(8,8,16,.6) 40%, rgba(8,8,16,.1) 100%);
+}
+.stage-content {
+  position: relative; z-index: 2; padding: 0 4vw; max-width: 900px;
+}
+.stage-now-playing {
+  font-size: .75rem; letter-spacing: .2em; color: var(--pulse); text-transform: uppercase;
+  display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem;
+}
+.stage-artist-name {
+  font-family: Georgia, serif; font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: normal; line-height: 1.05; color: var(--warm); margin-bottom: .6rem;
+}
+.stage-work-title {
+  font-size: 1rem; color: var(--amber); letter-spacing: .12em;
+  text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.stage-statement {
+  font-family: Georgia, serif; font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-secondary); font-style: italic; max-width: 620px;
+  line-height: 1.7; margin-bottom: 1.8rem;
+  border-left: 3px solid var(--gold); padding-left: 1.2rem;
+}
+.stage-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-enter {
+  background: var(--gold); color: var(--bg-deep); border: none;
+  padding: .85rem 2rem; font-size: .9rem; font-weight: 700; cursor: pointer;
+  border-radius: 3px; letter-spacing: .1em; text-transform: uppercase; transition: var(--trans);
+}
+.btn-enter:hover { background: var(--warm); transform: translateY(-2px); }
+.btn-follow-stage {
+  background: transparent; color: var(--text-primary); border: 1px solid rgba(240,237,232,.35);
+  padding: .85rem 1.8rem; font-size: .9rem; cursor: pointer; border-radius: 3px;
+  letter-spacing: .1em; text-transform: uppercase; transition: var(--trans);
+}
+.btn-follow-stage:hover { border-color: var(--gold); color: var(--gold); }
+.stage-live-signal {
+  font-size: .8rem; color: var(--text-muted); margin-top: .8rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.stage-dots {
+  position: absolute; bottom: 2rem; right: 4vw; z-index: 2;
+  display: flex; gap: .5rem;
+}
+.stage-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2);
+  cursor: pointer; transition: var(--trans);
+}
+.stage-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* ─── SECTION HEADERS ─────────────────────────────────────── */
+.section-header {
+  padding: 3.5rem 4vw 1.5rem;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.section-title {
+  font-family: Georgia, serif; font-size: 1.8rem; color: var(--warm);
+}
+.section-subtitle {
+  font-size: .85rem; color: var(--text-muted); font-style: italic; margin-top: .3rem;
+}
+.section-link { font-size: .8rem; color: var(--gold); text-decoration: none; cursor: pointer; }
+
+/* ─── EMOTION FILTERS ─────────────────────────────────────── */
+#emotion-filters {
+  padding: 1rem 4vw 2rem;
+  display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+}
+.filter-label { font-size: .75rem; color: var(--text-muted); margin-right: .4rem; letter-spacing: .1em; text-transform: uppercase; }
+.emotion-pill {
+  background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+  padding: .45rem 1.1rem; border-radius: 20px; cursor: pointer; font-size: .82rem;
+  letter-spacing: .06em; transition: var(--trans);
+}
+.emotion-pill:hover, .emotion-pill.active {
+  background: var(--gold); color: var(--bg-deep); border-color: var(--gold);
+}
+
+/* ─── ARTIST GRID ─────────────────────────────────────────── */
+#artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem; padding: 0 4vw 4rem;
+}
+.artist-card {
+  background: var(--bg-card); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; transition: var(--trans);
+  border: 1px solid transparent; position: relative;
+}
+.artist-card:hover {
+  border-color: var(--border); transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 30px var(--glow);
+}
+.card-image-wrap {
+  position: relative; aspect-ratio: 4/3; overflow: hidden;
+}
+.card-image {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease; display: block;
+  background: #1a1a24;
+}
+.artist-card:hover .card-image { transform: scale(1.05); }
+.card-tags {
+  position: absolute; top: .8rem; left: .8rem;
+  display: flex; gap: .4rem; flex-wrap: wrap;
+}
+.tag {
+  background: rgba(8,8,16,.75); color: var(--amber); font-size: .7rem;
+  padding: .2rem .6rem; border-radius: 12px; letter-spacing: .06em;
+  backdrop-filter: blur(4px); border: 1px solid rgba(196,137,74,.3);
+}
+.card-live {
+  position: absolute; bottom: .7rem; right: .8rem;
+  background: rgba(8,8,16,.8); color: var(--pulse); font-size: .7rem;
+  padding: .2rem .6rem; border-radius: 10px; display: flex; align-items: center; gap: .3rem;
+  backdrop-filter: blur(4px);
+}
+.card-body { padding: 1.2rem 1.3rem 1.4rem; }
+.card-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: .5rem;
+}
+.card-location { font-size: .72rem; color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; }
+.card-score { font-size: .72rem; color: var(--gold); letter-spacing: .06em; }
+.card-name { font-family: Georgia, serif; font-size: 1.35rem; color: var(--warm); margin-bottom: .3rem; }
+.card-work { font-size: .8rem; color: var(--amber); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .7rem; }
+.card-statement {
+  font-family: Georgia, serif; font-size: .88rem; font-style: italic;
+  color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: .8rem; border-top: 1px solid var(--border);
+}
+.card-followers { font-size: .75rem; color: var(--text-muted); }
+.card-followers strong { color: var(--text-secondary); }
+.btn-card-enter {
+  background: transparent; border: 1px solid var(--border); color: var(--gold);
+  padding: .35rem .9rem; border-radius: 3px; font-size: .75rem; cursor: pointer;
+  letter-spacing: .08em; text-transform: uppercase; transition: var(--trans);
+}
+.btn-card-enter:hover { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+.no-price-badge {
+  font-size: .68rem; color: var(--text-muted); letter-spacing: .05em;
+  font-style: italic;
+}
+
+/* ─── ARTIST PRESENCE PAGE ────────────────────────────────── */
+#artist-presence { display: none; }
+#artist-presence.active { display: block; }
+
+.presence-hero {
+  position: relative; height: 70vh; min-height: 500px;
+  display: flex; align-items: flex-end; padding-bottom: 4rem;
+}
+.presence-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  filter: brightness(.3) saturate(1.3);
+}
+.presence-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--bg-deep) 0%, rgba(8,8,16,.5) 50%, transparent 100%);
+}
+.presence-header { position: relative; z-index: 2; padding: 0 4vw; }
+.presence-back {
+  position: absolute; top: 6rem; left: 4vw; z-index: 10;
+  background: rgba(8,8,16,.7); color: var(--text-secondary); border: 1px solid var(--border);
+  padding: .4rem 1rem; border-radius: 3px; cursor: pointer; font-size: .8rem; transition: var(--trans);
+}
+.presence-back:hover { color: var(--gold); border-color: var(--gold); }
+.presence-artist-name { font-family: Georgia, serif; font-size: clamp(2.5rem,5vw,4.5rem); color: var(--warm); }
+.presence-work-title { color: var(--amber); letter-spacing: .15em; text-transform: uppercase; font-size: .95rem; margin:.4rem 0; }
+.presence-tags { display: flex; gap: .4rem; margin-top: .7rem; }
+
+.presence-body { max-width: 900px; margin: 0 auto; padding: 0 4vw; }
+
+/* Dispatch banner */
+.dispatch-banner {
+  background: rgba(212,168,67,.08); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold); border-radius: var(--radius);
+  padding: 1.2rem 1.5rem; margin: 2.5rem 0;
+}
+.dispatch-label {
+  font-size: .7rem; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; margin-bottom: .5rem;
+}
+.dispatch-text { font-family: Georgia, serif; font-size: 1rem; font-style: italic; color: var(--text-primary); line-height: 1.7; }
+.dispatch-time { font-size: .72rem; color: var(--text-muted); margin-top: .5rem; }
+
+/* Story section */
+.story-section { margin: 2.5rem 0; }
+.story-label { font-size: .7rem; letter-spacing: .2em; color: var(--amber); text-transform: uppercase; margin-bottom: .8rem; }
+.story-text { font-family: Georgia, serif; font-size: 1.05rem; color: var(--text-secondary); line-height: 1.85; }
+
+/* Journey timeline */
+.timeline { margin: 2.5rem 0; }
+.timeline-item { display: flex; gap: 1.2rem; margin-bottom: 1.1rem; align-items: flex-start; }
+.tl-year { font-family: 'Courier New', monospace; font-size: .8rem; color: var(--gold); min-width: 40px; margin-top: .15rem; }
+.tl-line { width: 1px; background: var(--border); margin: 0 .2rem; align-self: stretch; }
+.tl-event { font-size: .9rem; color: var(--text-secondary); }
+
+/* Deadhead Wall */
+.deadhead-wall { margin: 2.5rem 0; }
+.testimonial {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.2rem 1.4rem; margin-bottom: .9rem;
+}
+.testimonial-quote { font-family: Georgia, serif; font-style: italic; font-size: .95rem; color: var(--text-primary); line-height: 1.7; margin-bottom: .6rem; }
+.testimonial-quote::before { content: '"'; color: var(--gold); font-size: 1.2rem; }
+.testimonial-quote::after  { content: '"'; color: var(--gold); font-size: 1.2rem; }
+.testimonial-name { font-size: .78rem; color: var(--gold); }
+
+/* Community stats bar */
+.community-bar {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding: 1.2rem 1.5rem; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: var(--radius); margin: 2rem 0;
+}
+.comm-stat { text-align: center; }
+.comm-stat .num { font-size: 1.6rem; font-family: Georgia, serif; color: var(--gold); }
+.comm-stat .label { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .1rem; }
+.comm-live { color: var(--pulse); display: flex; align-items: center; gap: .4rem; font-size: .82rem; align-self: center; margin-left: auto; }
+
+/* Follow CTA */
+.follow-cta {
+  background: linear-gradient(135deg, rgba(212,168,67,.1), rgba(196,137,74,.05));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2rem; text-align: center; margin: 2.5rem 0;
+}
+.follow-cta h3 { font-family: Georgia, serif; font-size: 1.4rem; color: var(--warm); margin-bottom: .5rem; }
+.follow-cta p { color: var(--text-secondary); font-size: .9rem; margin-bottom: 1.2rem; }
+.btn-follow-big {
+  background: var(--gold); color: var(--bg-deep); border: none;
+  padding: .9rem 2.5rem; font-size: .95rem; font-weight: 700; cursor: pointer;
+  border-radius: 3px; letter-spacing: .1em; text-transform: uppercase; transition: var(--trans);
+}
+.btn-follow-big:hover { background: var(--warm); transform: translateY(-2px); }
+
+/* OPPORTUNITY (hidden until revealed) */
+#opportunity-gate {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2rem; text-align: center; margin: 2.5rem 0;
+  background: var(--bg-card);
+}
+#opportunity-gate h3 { font-family: Georgia, serif; font-size: 1.2rem; color: var(--text-secondary); margin-bottom: .5rem; }
+#opportunity-gate p { font-size: .85rem; color: var(--text-muted); margin-bottom: 1rem; }
+.btn-reveal {
+  background: transparent; border: 1px solid var(--gold-dim); color: var(--text-muted);
+  padding: .6rem 1.5rem; font-size: .82rem; cursor: pointer; border-radius: 3px;
+  letter-spacing: .1em; text-transform: uppercase; transition: var(--trans);
+}
+.btn-reveal:hover { border-color: var(--gold); color: var(--gold); }
+
+#opportunity-panel { display: none; margin: 2.5rem 0; }
+#opportunity-panel.revealed { display: block; }
+.opp-header { font-size: .7rem; letter-spacing: .2em; color: var(--amber); text-transform: uppercase; margin-bottom: 1.2rem; }
+.price-chart {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.price-label { font-size: .75rem; color: var(--text-muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+.price-bars { display: flex; align-items: flex-end; gap: .5rem; height: 80px; margin-bottom: .7rem; }
+.price-bar {
+  flex: 1; background: linear-gradient(to top, var(--gold-dim), var(--gold));
+  border-radius: 3px 3px 0 0; position: relative; min-width: 24px;
+  transition: all .4s ease;
+}
+.price-bar.projected {
+  background: linear-gradient(to top, rgba(212,168,67,.25), rgba(212,168,67,.5));
+  border: 1px dashed var(--gold-dim); border-bottom: none;
+}
+.price-bar:hover::after {
+  content: attr(data-label);
+  position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%);
+  background: var(--bg-card); border: 1px solid var(--border); padding: .2rem .5rem;
+  font-size: .72rem; color: var(--gold); white-space: nowrap; border-radius: 3px;
+}
+.price-bar-dates { display: flex; justify-content: space-between; font-size: .65rem; color: var(--text-muted); }
+.price-current {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0 0; border-top: 1px solid var(--border); margin-top: 1rem;
+}
+.price-current .amount { font-size: 1.8rem; font-family: Georgia, serif; color: var(--gold); }
+.price-current .trend { font-size: .8rem; color: var(--rising); }
+.price-velocity-text { font-size: .78rem; color: var(--text-muted); font-style: italic; margin-top: .5rem; }
+.gallery-status-row {
+  margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  font-size: .82rem; color: var(--text-secondary); display: flex; align-items: center; gap: .5rem;
+}
+.gallery-icon { color: var(--gold); }
+.btn-express-interest {
+  display: block; width: 100%; background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); padding: 1rem; font-size: .9rem; font-weight: 600;
+  cursor: pointer; border-radius: 3px; letter-spacing: .1em; text-transform: uppercase;
+  transition: var(--trans); margin-top: 1.2rem; text-align: center;
+}
+.btn-express-interest:hover { background: var(--gold); color: var(--bg-deep); }
+
+/* ───  LINK ──────────────────────────────────────────── */
+#admin-link {
+  text-align: center; padding: 2rem; border-top: 1px solid var(--border);
+  font-size: .78rem; color: var(--text-muted);
+}
+#admin-link a { color: var(--text-muted); text-decoration: none; transition: var(--trans); }
+#admin-link a:hover { color: var(--gold); }
+
+/* ─── LOADING / EMPTY ─────────────────────────────────────── */
+.loading {
+  text-align: center; padding: 4rem; color: var(--text-muted);
+  font-family: Georgia, serif; font-style: italic;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:640px) {
+  .stage-artist-name { font-size: 2.5rem; }
+  #nav { padding: .7rem 1.2rem; }
+  #artist-grid { grid-template-columns: 1fr; padding: 0 1.2rem 3rem; }
+  .section-header { padding: 2.5rem 1.2rem 1rem; }
+  #emotion-filters { padding: .5rem 1.2rem 1.5rem; }
+  .presence-body { padding: 0 1.2rem; }
+  .community-bar { gap: 1rem; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   ArtVerse v5 additions — appended, nothing above touched
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Feed source row */
+#av5-feed-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px 14px;
+}
+.av5-feed-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+.av5-feed-select {
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  font-size: 0.83rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.av5-feed-select:focus { outline: none; border-color: rgba(255,255,255,0.3); }
+
+/* Metrics modal overlay */
+.av5-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.76);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+.av5-modal-overlay.open { display: flex; }
+
+.av5-modal-box {
+  position: relative;
+  background: #10101c;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 18px;
+  padding: 2rem 2.2rem 2.2rem;
+  width: min(600px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.av5-modal-close {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  background: none; border: none;
+  color: inherit; font-size: 1.1rem;
+  cursor: pointer; opacity: 0.5;
+}
+.av5-modal-close:hover { opacity: 1; }
+.av5-modal-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 1.4rem;
+}
+.av5-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 500px) { .av5-metrics-grid { grid-template-columns: 1fr; } }
+.av5-metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+.av5-metric-label {
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 0.3rem;
+}
+.av5-metric-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+.av5-metric-desc {
+  font-size: 0.72rem;
+  line-height: 1.52;
+  opacity: 0.58;
+}
+
+/* Feed artist cards — identical shape/feel to v4 artist cards */
+.av5-feed-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.av5-feed-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.15);
+}
+.av5-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  background: rgba(255,255,255,0.03);
+}
+.av5-card-body {
+  padding: 0.85rem 1rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.av5-card-name   { font-size: 0.92rem; font-weight: 600; }
+.av5-card-title  { font-size: 0.77rem; font-style: italic; opacity: 0.65; }
+.av5-card-meta   { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; margin: 0.1rem 0; }
+.av5-card-score  { font-size: 0.7rem; font-weight: 700; color: #3ccea8; }
+.av5-card-loc    { font-size: 0.7rem; opacity: 0.5; }
+.av5-card-bio    { font-size: 0.76rem; line-height: 1.48; opacity: 0.72; margin-top: 0.2rem; }
+.av5-card-links  { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.35rem; }
+.av5-card-links a { font-size: 0.7rem; opacity: 0.7; text-decoration: none; }
+.av5-card-links a:hover { opacity: 1; text-decoration: underline; }
+.av5-card-source { font-size: 0.63rem; opacity: 0.32; margin-top: 0.3rem; letter-spacing: 0.03em; }
+
+
+/* ArtVerse v5 — modal show/hide (must override any existing display) */
+#av5-metrics-modal { display: none !important; position: fixed; inset: 0; background: rgba(0,0,0,0.80); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+#av5-metrics-modal.open { display: flex !important; }
+.av5-modal-box {
+  position: relative;
+  background: #10101c;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 2rem 2.2rem;
+  width: min(580px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.av5-modal-close {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  background: none; border: none;
+  color: inherit; font-size: 1.2rem;
+  cursor: pointer; opacity: 0.5; line-height:1;
+}
+.av5-modal-close:hover { opacity: 1; }
+.av5-modal-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 1.4rem;
+}
+.av5-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media(max-width:500px){ .av5-metrics-grid{ grid-template-columns:1fr; } }
+.av5-metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+.av5-metric-label {
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 0.3rem;
+}
+.av5-metric-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: #3ccea8;
+}
+.av5-metric-desc {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 0.55;
+}
+
+
+/* ═══════════════════════════ ArtVerse v5 — Emotional Connection Cards ══════ */
+
+/* Card wrapper */
+.av5-living-card { display:flex; flex-direction:column; overflow:hidden; }
+.av5-card-img-wrap { position:relative; overflow:hidden; aspect-ratio:4/3; }
+.av5-card-img-wrap img { width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 0.45s ease; }
+.av5-living-card:hover .av5-card-img-wrap img { transform:scale(1.04); }
+
+/* AV Score overlay on image */
+.av5-score-overlay { position:absolute; top:0.65rem; right:0.7rem; }
+.av5-score-badge {
+  font-size:0.68rem; font-weight:800; letter-spacing:0.08em;
+  padding:0.22rem 0.65rem; border-radius:999px;
+}
+
+/* Info block */
+.av5-card-body { padding:0.9rem 1rem 1rem; display:flex; flex-direction:column; gap:0.3rem; flex:1; }
+.av5-card-name { font-size:1rem; font-weight:700; line-height:1.2; }
+.av5-card-title { font-size:0.78rem; font-style:italic; opacity:0.62; }
+.av5-card-meta  { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.1rem 0; }
+.av5-loc-pill   { font-size:0.68rem; opacity:0.55; }
+.av5-card-signals { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.15rem 0; }
+.av5-signal     { font-size:0.65rem; opacity:0.5; letter-spacing:0.04em; }
+.av5-card-bio   { font-size:0.75rem; line-height:1.52; opacity:0.70; margin-top:0.2rem; flex:1; }
+.av5-card-source{ font-size:0.6rem; opacity:0.28; margin-top:0.25rem; letter-spacing:0.06em; text-transform:uppercase; }
+
+/* ── Button rows ── */
+.av5-btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; }
+.av5-btn-row-sm { margin-top:0.4rem; }
+
+/* Base button */
+.av5-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  border:none; border-radius:999px; cursor:pointer;
+  font-family:inherit; font-weight:700; letter-spacing:0.03em;
+  text-decoration:none; transition:opacity 0.2s, transform 0.15s;
+  white-space:nowrap;
+}
+.av5-btn:hover:not(:disabled) { opacity:0.88; transform:translateY(-1px); }
+.av5-btn:disabled { cursor:default; opacity:0.6; }
+
+/* PRIMARY — Follow (gold/amber, high contrast) */
+.av5-btn-follow {
+  background: #e8a020;
+  color: #0a0a14;
+  font-size: 0.82rem;
+  padding: 0.52rem 1.2rem;
+  flex: 1;
+  min-width: 140px;
+  box-shadow: 0 2px 14px rgba(232,160,32,0.35);
+}
+.av5-btn-follow:hover:not(:disabled) { background:#f5b030; }
+.av5-btn-followed { background:#2a5c2a !important; color:#7fff7f !important; box-shadow:none !important; }
+
+/* HIGH URGENCY — Collect (coral/red-orange) */
+.av5-btn-collect {
+  background: #e84040;
+  color: #fff;
+  font-size: 0.78rem;
+  padding: 0.52rem 1rem;
+  flex: 1;
+  min-width: 160px;
+  box-shadow: 0 2px 14px rgba(232,64,64,0.30);
+}
+.av5-btn-collect:hover:not(:disabled) { background:#f55050; }
+.av5-btn-collected { background:#1a3d3d !important; color:#3ccea8 !important; box-shadow:none !important; }
+
+/* SECONDARY — Portfolio / Source / Instagram */
+.av5-btn-portfolio, .av5-btn-source, .av5-btn-ig {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.80);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.av5-btn-portfolio:hover, .av5-btn-source:hover, .av5-btn-ig:hover {
+  background: rgba(255,255,255,0.14); color:#fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+</style><style id="av-v7-home-forcefix">
+.avx-fixed-nav{
+  position:fixed !important;
+  top:18px !important;
+  right:24px !important;
+  z-index:99999 !important;
+  display:flex !important;
+  align-items:stretch !important;
+  gap:0 !important;
+  background:rgba(10,10,14,.96) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28) !important;
+  overflow:hidden !important;
+}
+.avx-fixed-nav a{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:50px !important;
+  padding:0 26px !important;
+  border-right:1px solid rgba(255,255,255,.08) !important;
+  color:#d8d0c3 !important;
+  text-decoration:none !important;
+  text-transform:uppercase !important;
+  letter-spacing:.18em !important;
+  font-size:13px !important;
+  background:transparent !important;
+}
+.avx-fixed-nav a:last-child{border-right:none !important}
+.avx-fixed-nav a:hover,.avx-fixed-nav a.active{
+  background:#171411 !important;
+  color:#f1e7d8 !important;
+}
+.avx-hidden-by-fix{display:none !important}
+
+#avx-home-feed{
+  max-width:1280px;
+  margin:48px auto 72px;
+  padding:0 28px;
+}
+#avx-home-feed .avx-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+#avx-home-feed .avx-kicker{
+  margin:0 0 8px;
+  color:#a79d91;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+#avx-home-feed .avx-title{
+  margin:0;
+  color:#efe5d8;
+  font-size:clamp(32px,4vw,54px);
+  line-height:.96;
+}
+#avx-home-feed .avx-sub{
+  margin:10px 0 0;
+  color:#baafa3;
+  max-width:760px;
+  line-height:1.6;
+}
+#avx-home-feed .avx-all{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 16px;
+  border:1px solid rgba(255,255,255,.1);
+  color:#efe5d8;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:11px;
+}
+#avx-home-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:18px;
+}
+.avx-msg{
+  padding:24px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#141311;
+  color:#c9c0b4;
+}
+.avx-card{
+  background:#141311;
+  border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.avx-card .media{
+  position:relative;
+  background:#1d1b18;
+}
+.avx-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
+.avx-card .score{
+  position:absolute;
+  top:14px;
+  left:14px;
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(8,8,8,.88);
+  color:#f2e8da;
+  font-size:11px;
+  font-weight:700;
+}
+.avx-card .emo{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:12px 14px;
+  background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.08));
+}
+.avx-card .emo .label{
+  display:block;
+  color:#fff;
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.avx-card .emo .hook{
+  display:block;
+  margin-top:4px;
+  color:#f0ece5;
+  font-size:12px;
+  line-height:1.45;
+}
+.avx-card .body{padding:16px}
+.avx-card .name{
+  margin:0;
+  color:#efe5d8;
+  font-size:28px;
+  line-height:1;
+}
+.avx-card .meta{
+  margin:8px 0 0;
+  color:#a4998d;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.avx-card .bio{
+  margin:12px 0 0;
+  color:#c8beb2;
+  font-size:13px;
+  line-height:1.6;
+}
+.avx-card .src{
+  margin:12px 0 0;
+  color:#8d8478;
+  font-size:11px;
+}
+.avx-card .actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.avx-enter,.avx-source{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:0 14px;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:11px;
+}
+.avx-enter{
+  background:#d6ad47;
+  color:#111;
+  border:1px solid #d6ad47;
+}
+.avx-source{
+  color:#efe5d8;
+  border:1px solid rgba(255,255,255,.1);
+}
+</style>
+</head><body>
+<nav id="nav">
+  <a href="/" class="nav-logo">
+    <span>ARTVERSE</span>
+    Where art finds its people
+  </a>
+  <div class="nav-links"><a href="/">DISCOVER</a><a href="/feeds">FEEDS</a><a href="/feeds">FEEDS</a><a href="/admin"></a>
+    <a href="/feeds">FEEDS</a>
+    <a href="/admin"></a>
+    <div class="nav-pulse-dot"></div>
+  </div>
+</nav>
+
+<div id="stage">
+  <div id="stage-bg"></div>
+  <div id="stage-gradient"></div>
+  <div class="stage-content">
+    <div class="stage-now-playing">● ON STAGE TONIGHT</div>
+    <h1 class="stage-artist-name">Loading...</h1>
+    <div class="stage-work-title">Loading...</div>
+    <div class="stage-statement">Loading...</div>
+    <div class="stage-actions">
+      <button class="btn-enter" onclick="location.href='/feeds?theme=Portrait'">ENTER THEIR WORLD</button>
+      <button class="btn-follow-stage">FOLLOW THIS ARTIST</button>
+    </div>
+  </div>
+</div>
+
+<section id="artist-grid">
+  <div class="loading">Loading artists from feeds...</div>
+</section>
+
+<div id="artist-presence"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const stageRes = await fetch('/api/feed-artists?theme=Portrait&limit=1');
+  const stage = await stageRes.json();
+  document.getElementById('stage-bg').style.backgroundImage = `url(${stage[0]?.image || '/placeholder.jpg'})`;
+  document.querySelector('.stage-artist-name').textContent = stage[0]?.name || 'Featured Artist';
+  document.querySelector('.stage-work-title').textContent = stage[0]?.title || 'Latest Work';
+  document.querySelector('.stage-statement').textContent = stage[0]?.bio || 'Artist statement loading...';
+  document.querySelector('.btn-enter').onclick = () => location.href = '/artist/' + stage[0]?.id;
+  
+  const gridRes = await fetch('/api/feed-artists?limit=12');
+  const artists = await gridRes.json();
+  const grid = document.getElementById('artist-grid');
+  grid.innerHTML = artists.map(a => `
+    <div class="artist-card" onclick="location.href='/artist/${a.id}'">
+      <div class="card-image-wrap">
+        <img class="card-image" src="${a.image}" alt="${a.name}">
+        <div class="card-tags">${(a.themes||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="card-live">● LIVE</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-location">${a.location}</span>
+          <span class="card-score">AV ${a.score}</span>
+        </div>
+        <h3 class="card-name">${a.name}</h3>
+        <div class="card-work">${a.title}</div>
+        <div class="card-statement">${a.bio.slice(0,120)}...</div>
+        <div class="card-footer">
+          <span class="card-followers">${a.followers} watchers</span>
+          <button class="btn-card-enter">ENTER WORLD</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+});
+</script>
+<script id="av-v7-home-forcefix-script">
+(function () {
+  var EMOTIONS = {
+    Portrait: {emotion: "Intimacy & Identity", hook: "Every face tells a story only the brave choose to see.", color: "#c4894a"},
+    Landscape: {emotion: "Wonder & Solitude", hook: "Some places exist only when an artist shows you where to look.", color: "#4a8fc4"},
+    Abstract: {emotion: "Transcendence", hook: "What cannot be said is what the canvas speaks.", color: "#9b4ac4"},
+    Street: {emotion: "Raw Energy", hook: "The city is always speaking. These artists translate.", color: "#c44a4a"},
+    "Still Life": {emotion: "Quiet Presence", hook: "Everything ordinary becomes extraordinary when you truly look.", color: "#4ac47a"},
+    Photography: {emotion: "Frozen Moment", hook: "A single frame can hold a lifetime.", color: "#c4c44a"},
+    "Mixed Media": {emotion: "Boundless Form", hook: "Some truths need more than one language to be told.", color: "#4ac4c4"},
+    Sculpture: {emotion: "Physical Presence", hook: "Space is not empty. It waits for the sculptor's hand.", color: "#a44ac4"}
+  };
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>\\"']/g, function(m){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;","'":"&#39;"}[m];
+    });
+  }
+
+  function asArtists(payload){
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.artists)) return payload.artists;
+    if (payload && Array.isArray(payload.data)) return payload.data;
+    return [];
+  }
+
+  function validHttp(v){
+    return typeof v === "string" && /^https?:\/\//i.test(v) && !/example\.com/i.test(v);
+  }
+
+  function contactHref(a){
+    var email = (a && (a.email || (a.links && a.links.email))) || "";
+    if (email) return email.indexOf("mailto:") === 0 ? email : "mailto:" + email + "?subject=" + encodeURIComponent("ArtVerse | Enter Their World");
+    return (a && a.links && a.links.portfolio) || (a && a.links && a.links.instagram) || a.worksourceurl || "";
+  }
+
+  async function expressInterest(a){
+    try{
+      await fetch("/api/express-interest", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          artist: a.name || "",
+          theme: a.theme || "",
+          source: a.source || "",
+          location: a.location || "",
+          worktitle: a.worktitle || "",
+          contact: contactHref(a) || "",
+          page: "home"
+        })
+      });
+    }catch(e){}
+  }
+
+  window.avxEnterTheirWorld = async function(payload){
+    var artist = JSON.parse(decodeURIComponent(payload));
+    await expressInterest(artist);
+    var href = contactHref(artist);
+    if (href) window.open(href, "_blank", "noopener");
+    else alert("No contact link is available yet for this artist.");
+  };
+
+  function installFixedNav(){
+    var existing = document.querySelector(".avx-fixed-nav");
+    if (existing) existing.remove();
+
+    var nav = document.createElement("nav");
+    nav.className = "avx-fixed-nav";
+    nav.innerHTML =
+      '<a href="/" class="active">DISCOVER</a>' +
+      '<a href="/feeds?view=artists">ALL ARTISTS</a>' +
+      '<a href="/feeds?view=feeds">FEEDS</a>';
+    document.body.appendChild(nav);
+
+    var nodes = document.querySelectorAll("header a, header button, nav a, nav button");
+    Array.prototype.forEach.call(nodes, function(el){
+      if (nav.contains(el)) return;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
+      if (t === "DISCOVER" || t === "ALL ARTISTS" || t === "FEEDS" || t === "METRICS" || t === "CURATORS") {
+        el.classList.add("avx-hidden-by-fix");
+      }
+    });
+  }
+
+  function ensureFeedSection(){
+    var sec = document.getElementById("avx-home-feed");
+    if (!sec) {
+      sec = document.createElement("section");
+      sec.id = "avx-home-feed";
+      sec.innerHTML =
+        '<div class="avx-head">' +
+          '<div>' +
+            '<p class="avx-kicker">From Feeds</p>' +
+            '<h2 class="avx-title">Enter Their World</h2>' +
+            '<p class="avx-sub">Artists surfaced from the live feed through emotional signal, story, and curated momentum.</p>' +
+          '</div>' +
+          '<a class="avx-all" href="/feeds?view=artists">All Artists</a>' +
+        '</div>' +
+        '<div id="avx-home-grid" class="avx-msg">Loading artists…</div>';
+      (document.querySelector("main") || document.body).appendChild(sec);
+    }
+    return document.getElementById("avx-home-grid");
+  }
+
+  async function renderFeedArtists(){
+    var grid = ensureFeedSection();
+    try{
+      var res = await fetch("/api/artists");
+      var raw = await res.json();
+      var artists = asArtists(raw).sort(function(a,b){
+        return Number(b.artversescore || b.score || 0) - Number(a.artversescore || a.score || 0);
+      }).slice(0, 6);
+
+      if (!artists.length) {
+        grid.className = "avx-msg";
+        grid.innerHTML = "No artists are available yet.";
+        return;
+      }
+
+      grid.className = "";
+      grid.id = "avx-home-grid";
+      grid.innerHTML = artists.map(function(a){
+        var em = EMOTIONS[a.theme] || {emotion: "Emotional Signal", hook: "Where art finds its people.", color: "#8b7d6b"};
+        var img = validHttp(a.imageurl) ? a.imageurl : ("https://picsum.photos/seed/" + encodeURIComponent((a.name || "artist").toLowerCase()) + "/900/700");
+        var secondary = a.worksourceurl || (a.links && a.links.portfolio) || (a.links && a.links.instagram) || "";
+        var payload = encodeURIComponent(JSON.stringify(a));
+        return '' +
+          '<article class="avx-card">' +
+            '<div class="media">' +
+              '<img src="' + esc(img) + '" alt="' + esc(a.name || "Artist") + '" loading="lazy">' +
+              '<div class="score">' + esc(a.artversescore || a.score || 75) + '</div>' +
+              '<div class="emo" style="border-top:2px solid ' + esc(em.color) + ';">' +
+                '<span class="label">' + esc(em.emotion) + '</span>' +
+                '<span class="hook">' + esc(em.hook) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="body">' +
+              '<h3 class="name">' + esc(a.name || "Unknown Artist") + '</h3>' +
+              '<div class="meta">' + esc(a.theme || "") + (a.location ? " • " + esc(a.location) : "") + '</div>' +
+              '<div class="bio">' + esc(a.shortbio || a.bio || "") + '</div>' +
+              '<div class="src">' + esc(a.source || "Curated feed") + '</div>' +
+              '<div class="actions">' +
+                '<button class="avx-enter" onclick="avxEnterTheirWorld(\'' + payload + '\')">Enter Their World</button>' +
+                (secondary ? '<a class="avx-source" href="' + esc(secondary) + '" target="_blank" rel="noopener">View Source</a>' : '') +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }).join("");
+    }catch(err){
+      grid.className = "avx-msg";
+      grid.innerHTML = "Could not load artists right now.";
+      console.error(err);
+    }
+  }
+
+  function runFix(){
+    installFixedNav();
+    renderFeedArtists();
+  }
+
+  document.addEventListener("DOMContentLoaded", runFix);
+  window.addEventListener("load", runFix);
+  setTimeout(runFix, 400);
+  setTimeout(runFix, 1200);
+  setTimeout(runFix, 2400);
+})();
+</script>
+</body>
+</html>
+<script>
+fetch("/api/artists").then(r=>r.json()).then(artists=>{
+  const featured = artists[0] || {name:"Nova Reyes",image:"https://images.unsplash.com/photo-1578631761028-080b3e1f7a33?w=1200&h=800&fit=crop",statement:"Intimate portraits that capture the soul\\'s quiet revolution.",work:"Portrait #3"};
+  document.getElementById("stage-bg").style.backgroundImage=`url(${featured.image})`;
+  document.querySelector(".stage-artist-name").textContent=featured.name;
+  document.querySelector(".stage-statement").textContent=featured.statement;
+  document.querySelector(".stage-work-title").textContent=featured.work;
+});
+</script>

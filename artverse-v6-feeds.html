@@ -426,6 +426,64 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 .home-btn:hover{background:var(--color-surface-dynamic);color:var(--color-text)}
 
 </style>
+<style id="av-v7-feeds-hotfix-style">
+.av-feed-cta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:auto;
+  padding-top:10px;
+}
+.av-enter-world-btn,
+.av-secondary-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:0 12px;
+  border-radius:.45rem;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.av-enter-world-btn{
+  background:var(--color-text);
+  color:var(--color-bg);
+  border:1px solid var(--color-text);
+}
+.av-enter-world-btn:hover{
+  opacity:.9;
+}
+.av-secondary-cta{
+  border:1px solid var(--color-border);
+  color:var(--color-text);
+}
+</style>
+<style id="av-v7-feeds-enter-world-style">
+.av-v7-feed-actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+.av-v7-feed-enter,.av-v7-feed-source{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:0 12px;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.av-v7-feed-enter{background:var(--color-text);color:var(--color-bg);border:1px solid var(--color-text)}
+.av-v7-feed-source{border:1px solid var(--color-border);color:var(--color-text)}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -1421,5 +1479,216 @@ init();
     </div>
   </div>
 </div>
+<script id="av-v7-feeds-hotfix-script">
+(() => {
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  const validHttp = (v) => typeof v === "string" && /^https?:\/\//i.test(v) && !/example\.com/i.test(v);
+
+  function contactHref(a){
+    const email = a?.email || a?.links?.email || "";
+    if (email) {
+      return email.startsWith("mailto:") ? email : `mailto:${email}?subject=${encodeURIComponent("ArtVerse | Enter Their World")}`;
+    }
+    return a?.links?.portfolio || a?.links?.instagram || a?.worksourceurl || "";
+  }
+
+  async function signalInterest(a){
+    try{
+      await fetch("/api/express-interest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          artist: a.name || "",
+          theme: a.theme || "",
+          source: a.source || a.sourcenote || "",
+          location: a.location || "",
+          worktitle: a.workTitle || a.worktitle || "",
+          contact: contactHref(a) || "",
+          page: "feeds"
+        })
+      });
+    }catch(e){}
+  }
+
+  window.enterTheirWorld = async function(payload){
+    const a = JSON.parse(decodeURIComponent(payload));
+    await signalInterest(a);
+    const href = contactHref(a);
+    if (href) {
+      window.open(href, "_blank", "noopener");
+      return;
+    }
+    alert("No contact link is available yet for this artist.");
+  };
+
+  const oldNormalizeArtist = window.normalizeArtist;
+  if (typeof oldNormalizeArtist === "function") {
+    window.normalizeArtist = function(a, i){
+      const out = oldNormalizeArtist(a, i);
+      out.links = Object.assign({}, a?.links || {}, out?.links || {});
+      out.email = a?.email || a?.links?.email || out?.email || "";
+      out.worksourceurl = a?.worksourceurl || out?.worksourceurl || "";
+      out.sourcenote = a?.source || out?.sourcenote || out?.source || "Curated Feed";
+      return out;
+    };
+  }
+
+  function simplePill(label, cls){
+    return `<span class="pill ${cls}">${esc(label)}</span>`;
+  }
+
+  const oldRenderArtistGrid = window.renderArtistGrid;
+  window.renderArtistGrid = function(artists){
+    const grid = document.getElementById("artists-grid");
+    const empty = document.getElementById("artists-empty");
+    if (!grid || !empty) {
+      if (typeof oldRenderArtistGrid === "function") return oldRenderArtistGrid(artists);
+      return;
+    }
+
+    if (!artists || !artists.length) {
+      grid.innerHTML = "";
+      empty.style.display = "flex";
+      return;
+    }
+
+    empty.style.display = "none";
+    grid.innerHTML = artists.map((a, i) => {
+      const seed = encodeURIComponent(String(a?.imgSeed || a?.name || "artist").toLowerCase().replace(/\s+/g, "-"));
+      const img = validHttp(a?.imageurl) ? a.imageurl : `https://picsum.photos/seed/${seed}/800/600`;
+      const em = (window.THEMEEMOTIONS && window.THEMEEMOTIONS[a.theme]) || { emotion:"Expression", hook:"Art speaks where words fail.", color:"#888" };
+      const payload = encodeURIComponent(JSON.stringify(a));
+      const pillH = typeof window.pillH === "function" ? window.pillH : (tag, _ft, cls) => simplePill(tag, cls);
+      const tagPills = (a.tags || []).slice(0,4).map(t => simplePill(t, "pn")).join("");
+      const secondary = a.worksourceurl || a.links?.portfolio || a.links?.instagram || "";
+
+      return `
+        <article class="ac fade-in" style="animation-delay:${i*35}ms">
+          <div class="ac-img">
+            <img src="${esc(img)}" alt="${esc(a.name)}" width="400" height="300" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${seed}fb/800/600';">
+            <div class="score-b">${esc(a.score ?? 75)}</div>
+            <div class="ft-tag ${esc(a.feedType || "free")}">${(a.feedType || "free") === "free" ? "FREE" : "PREMIUM"}</div>
+            <div class="em-hook" style="border-top:2px solid ${esc(em.color)}40;">
+              <span class="em-label" style="color:${esc(em.color)}">${esc(em.emotion)}</span>
+              <span class="em-quote">${esc(em.hook)}</span>
+            </div>
+          </div>
+          <div class="ac-body">
+            <div class="ac-meta">
+              <div>
+                <div class="ac-name">${esc(a.name)}</div>
+                <div class="ac-work">${esc(a.workTitle || a.worktitle || "Untitled")}</div>
+              </div>
+              <div class="ac-loc">${esc(a.location || "")}</div>
+            </div>
+            <div class="ac-bio">${esc(a.bio || a.shortbio || "")}</div>
+            <div class="ac-pills">
+              ${pillH(a.theme, "theme", "pt")}
+              ${a.style ? pillH(a.style, "style", "ps") : ""}
+              ${a.medium ? pillH(a.medium, "medium", "pm") : ""}
+              ${a.region ? pillH(a.region, "region", "pn") : ""}
+            </div>
+            <div class="ac-pills">${tagPills}</div>
+            <div class="av-feed-cta">
+              <button type="button" class="av-enter-world-btn" onclick="enterTheirWorld('${payload}')">Enter Their World</button>
+              ${secondary ? `<a class="av-secondary-cta" href="${esc(secondary)}" target="_blank" rel="noopener">Source</a>` : ``}
+            </div>
+          </div>
+          <footer class="ac-footer">
+            <div class="ac-src"><i data-lucide="rss" width="9" height="9"></i>${esc(a.sourcenote || a.source || "Curated Feed")}</div>
+            <div class="ac-links">
+              ${a.links?.portfolio ? `<a href="${esc(a.links.portfolio)}" target="_blank" rel="noopener" class="ac-lnk" title="Portfolio"><i data-lucide="external-link" width="12" height="12"></i></a>` : ``}
+              ${a.links?.instagram ? `<a href="${esc(a.links.instagram)}" target="_blank" rel="noopener" class="ac-lnk" title="Instagram"><i data-lucide="instagram" width="12" height="12"></i></a>` : ``}
+              ${(a.email || a.links?.email) ? `<a href="${esc(contactHref(a))}" class="ac-lnk" title="Email"><i data-lucide="mail" width="12" height="12"></i></a>` : ``}
+            </div>
+          </footer>
+        </article>
+      `;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const initialView = params.get("view");
+    const openRequestedView = () => {
+      if (["artists","feeds","metrics"].includes(initialView) && typeof window.switchView === "function") {
+        window.switchView(initialView);
+      }
+    };
+    setTimeout(openRequestedView, 250);
+    setTimeout(openRequestedView, 900);
+  });
+})();
+</script>
+<script id="av-v7-feeds-enter-world-script">
+(() => {
+  function contactHref(a){
+    const email = a?.email || a?.links?.email || "";
+    if (email) return email.startsWith("mailto:") ? email : `mailto:${email}?subject=${encodeURIComponent("ArtVerse | Enter Their World")}`;
+    return a?.links?.portfolio || a?.links?.instagram || a?.worksourceurl || "";
+  }
+
+  async function expressInterest(a){
+    try{
+      await fetch("/api/express-interest", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          artist: a.name || "",
+          theme: a.theme || "",
+          source: a.source || a.sourcenote || "",
+          location: a.location || "",
+          worktitle: a.workTitle || a.worktitle || "",
+          contact: contactHref(a) || "",
+          page: "feeds"
+        })
+      });
+    }catch(e){}
+  }
+
+  window.enterTheirWorld = async function(raw){
+    const a = JSON.parse(decodeURIComponent(raw));
+    await expressInterest(a);
+    const href = contactHref(a);
+    if (href) window.open(href, "_blank", "noopener");
+    else alert("No contact link is available yet for this artist.");
+  };
+
+  const old = window.renderArtistGrid;
+  if (typeof old === "function") {
+    window.renderArtistGrid = function(artists){
+      old(artists);
+      const cards = document.querySelectorAll("#artists-grid .ac");
+      cards.forEach((card, idx) => {
+        const a = artists[idx];
+        if (!a || card.querySelector(".av-v7-feed-actions")) return;
+        const payload = encodeURIComponent(JSON.stringify(a));
+        const secondary = a.worksourceurl || a?.links?.portfolio || a?.links?.instagram || "";
+        const body = card.querySelector(".ac-body");
+        if (!body) return;
+        const row = document.createElement("div");
+        row.className = "av-v7-feed-actions";
+        row.innerHTML = `
+          <button type="button" class="av-v7-feed-enter" onclick="enterTheirWorld('${payload}')">Enter Their World</button>
+          ${secondary ? `<a class="av-v7-feed-source" href="${secondary}" target="_blank" rel="noopener">Source</a>` : ""}
+        `;
+        body.appendChild(row);
+      });
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const p = new URLSearchParams(location.search);
+    const view = p.get("view");
+    const trySwitch = () => {
+      if (view && typeof window.switchView === "function") window.switchView(view);
+    };
+    setTimeout(trySwitch, 300);
+    setTimeout(trySwitch, 900);
+  });
+})();
+</script>
 </body>
 </html>

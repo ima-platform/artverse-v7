@@ -1,0 +1,17 @@
+# Windows metadata
+*:Zone.Identifier
+
+# Backups and local saves
+*.bak
+*.save
+*.before-final-clean
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
